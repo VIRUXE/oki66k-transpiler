@@ -5,7 +5,12 @@ pub fn compile_to_asm(instr: &Instruction) -> String {
 
     // 1. Label
     if let Some(label) = &instr.label {
-        output.push_str(&format!("{:<15}", format!("{}:", label)));
+        let clean_label = if label.starts_with("L_") {
+            &label[2..]
+        } else {
+            label
+        };
+        output.push_str(&format!("{:<15}", format!("{}:", clean_label)));
         if instr.mnemonic == "NOP" && instr.hex.is_empty() {
             return output;
         }
